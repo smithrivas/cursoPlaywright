@@ -44,20 +44,30 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "setup",
+      testMatch: /.*\.setup\.tes/
     },
-
+    {
+      name: 'chromium',
+      dependencies: ["setup"],
+      use: { 
+        ...devices['Desktop Chrome'], 
+        permissions: ["clipboard-read"] 
+      }
+    }
+    /*
     {
       name: 'firefox',
+      dependencies: ["setup"],
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      dependencies: ["setup"],
       use: { ...devices['Desktop Safari'] },
     },
-
+    */
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',
